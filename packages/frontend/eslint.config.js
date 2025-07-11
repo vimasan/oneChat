@@ -24,6 +24,13 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       'semi': ['error', 'always'],
+      'quotes': [2, 'single'],
+      'indent': [2, 2, { SwitchCase: 1 }],
+      'no-continue': 0,
+      'space-before-blocks': 2,
+      'space-infix-ops': 2,
+      'object-curly-spacing': [2, 'always'],
+      'no-use-before-define': 0
     },
   },
 )
