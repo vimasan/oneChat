@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import './LoginForm.css';
+import './common.css';
 
 const initForm = {
   email: '',
@@ -7,20 +7,29 @@ const initForm = {
 };
 
 export const LoginForm = () => {
-  const [ formData, setFormData ] = useState(initForm);
+  const [formData, setFormData] = useState(initForm);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
   };
 
   return (
-    <div className="login-container">
+    <div className="container">
       <h2>Login</h2>
 
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="email">Email:</label>
-          <input type="email" id="email" name="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="tucorreo@ejemplo.com"
+            value={formData.email}
+            onChange={(e) =>
+              setFormData({ ...formData, email: e.target.value })
+            }
+          />
         </div>
         <div className="form-group">
           <label htmlFor="password">Password:</label>
@@ -34,9 +43,11 @@ export const LoginForm = () => {
             }
           />
         </div>
-        <button type="submit" className='login-button'>Sign In</button>
+        <button type="submit" className="main-button">
+          Sign In
+        </button>
       </form>
-      <div className='register-link'>
+      <div className="main-link">
         Don't have an account? <a href="/register">Register here</a>
       </div>
     </div>

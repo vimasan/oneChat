@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './RegisterForm.css';
+import './common.css';
 
 export const RegisterForm = () => {
   const [formData, setFormData] = useState({
@@ -14,7 +15,7 @@ export const RegisterForm = () => {
   };
 
   return (
-    <div className="register-container">
+    <div className="container">
       <h2>Crear Cuenta</h2>
       <form onSubmit={handleSubmit}>
         {/* Campo Alias */}
@@ -82,12 +83,12 @@ export const RegisterForm = () => {
           )}
         </div>
 
-        <button type="submit" className="register-button">
+        <button type="submit" className="main-button">
           Registrarse
         </button>
       </form>
 
-      <div className="login-link">
+      <div className="main-link">
         ¿Ya tienes cuenta? <a href="/login">Inicia Sesión</a>
       </div>
     </div>
