@@ -16,7 +16,7 @@ build/
 Thumbs.db
 
 # Ignore personal configuration files
-*.env
+*.local
 **/package-lock.json
 **/.vscode/*
 **/!.vscode/extensions.json

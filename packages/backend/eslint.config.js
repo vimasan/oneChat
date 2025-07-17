@@ -11,7 +11,8 @@ export default defineConfig([
       parser: tsParser,
       sourceType: "module",
 			globals: {
-				console: true
+				console: true,
+				process: true
 			}
     },
 		plugins: {
