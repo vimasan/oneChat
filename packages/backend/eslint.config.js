@@ -25,7 +25,7 @@ export default defineConfig([
 			"no-console": "off",
 			"import/order": "off", // Desactiva el orden por defecto de imports
 			"@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
-			"@typescript-eslint/consistent-type-definitions": ["error", "type"],
+			"@typescript-eslint/consistent-type-definitions": ["off", "type"],
 			'semi': ['error', 'always'],
 			'quotes': [2, 'single'],
 			'indent': [2, 2, { SwitchCase: 1 }],

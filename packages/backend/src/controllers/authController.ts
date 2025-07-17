@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
+import { UserRepository } from '../repository/userRepository';
 
 type RegisterBody = {
   email: string;
@@ -15,8 +16,8 @@ export const register = async (req: Request, res: Response) => {
       return res.status(400).json({ message: 'Email, password and alias are required' });
     }
 
-    //TODO: Create user and add image avatar
-    const userId = '123';
+    const avatarPath = req.file ? `uploads/${req.file.filename}` : 'uploads/avatar-default.png';
+    const userId = await UserRepository.create({ email, password, alias, avatar: avatarPath });
 
     if (!userId) {
       res.status(400).json({ success: false, message: 'User already exists' });
@@ -39,7 +40,7 @@ export const login = async (req: Request, res: Response) => {
       return res.status(400).json({ message: 'Email and password are required' });
     }
 
-    const user = { id: '123', email, password, alias: 'User' };
+    const user = await UserRepository.login(email, password);
 
     const jwtSecretKey = process.env.SESSION_SECRET || 'default_secret_key';
     const token = jwt.sign(user, jwtSecretKey, { expiresIn: '7d' });
@@ -48,7 +49,12 @@ export const login = async (req: Request, res: Response) => {
       return res.status(500).json({ message: 'Error creating token' });
     }
 
-    //TODO: Add user to session
+    req.session.user = {
+      id: user.id.toString(),
+      alias: user.alias,
+      awatar: user.avatar,
+      lastConnection: user.lastConnection
+    };
 
     return res.status(200).json({ success: true, message: 'User logged in successfully', token });
 
@@ -59,25 +65,24 @@ export const login = async (req: Request, res: Response) => {
 };
 
 export const getCurrentUser = async (req: Request, res: Response) => {
-  //TODO: Get user from session
-  try {
-    res.status(200).json({ success: true, message: 'User retrieved successfully' });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, message: 'Error retrieving user' });
-  }
-};
-
-export const logout = async (req: Request, res: Response) => {
-  //TODO: Remove user from session
-  try {
-    res.status(200).json({ success: true, message: 'User logged out successfully' });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, message: 'Error logging out user' });
-  }
+  return res.status(200).json({ success: true, user: req.session.user || null });
 };
 
 
+export const logout = (req: Request, res: Response) => {
+  try {
+    req.session.destroy((err: Error) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({ success: false, message: 'Error logging out user' });
+      }
+    });
 
+    res.clearCookie('connect.sid');
+    return res.status(200).json({ success: true, message: 'User logged out successfully' });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ success: false, message: 'Error logging out user' });
+  }
 
+};
