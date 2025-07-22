@@ -31,4 +31,3 @@ export const sessionMiddleware = session({
 }) as RequestHandlerCustom;
 
 export const sessionStore = sessionMiddleware.store;
-console.log('SessionMiddleware.store: ', sessionStore);

@@ -14,6 +14,7 @@ build/
 # Ignore specific system files
 .DS_Store
 Thumbs.db
+**/uploads
 
 # Ignore personal configuration files
 *.local
