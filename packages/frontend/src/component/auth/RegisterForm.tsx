@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import './RegisterForm.css';
 import './common.css';
+import { useNavigate } from 'react-router-dom';
+import { register } from '../../services/authService';
 
 export const RegisterForm = () => {
   const [formData, setFormData] = useState({
@@ -10,13 +12,34 @@ export const RegisterForm = () => {
     avatar: null as File | null,
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [error, setError] = useState(false);
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const data = new FormData();
+    data.append('alias', formData.alias);
+    data.append('email', formData.email);
+    data.append('password', formData.password);
+    if (formData.avatar) {
+      data.append('avatar', formData.avatar || '');
+    }
+
+    try {
+      await register(data);
+      navigate('/login');
+    } catch (error) {
+      setError(true);
+      console.error('Registration failed:', error);
+    }
+
+
   };
 
   return (
     <div className="container">
       <h2>Crear Cuenta</h2>
+      { error && <div className='error-message'>Error al crear la cuenta</div> }
       <form onSubmit={handleSubmit}>
         {/* Campo Alias */}
         <div className="form-group">

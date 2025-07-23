@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import './common.css';
+import { useNavigate } from 'react-router-dom';
+import { AuthContext } from '../../context/auth/AuthContext';
 
 const initForm = {
   email: '',
@@ -7,16 +9,41 @@ const initForm = {
 };
 
 export const LoginForm = () => {
+  const { login, isAuthenticated, loading } = useContext(AuthContext);
   const [formData, setFormData] = useState(initForm);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!loading && isAuthenticated) {
+      navigate('/chat');
+    }
+  }, [isAuthenticated, loading, navigate]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError('');
+
+    try {
+      await login(formData.email, formData.password);
+      if(isAuthenticated) {
+        navigate('/chat');
+      }
+    } catch (error) {
+      console.log('Login:', error);
+      setError('Invalid credentials. Please try again.');
+    }
   };
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <div className="container">
       <h2>Login</h2>
-
+      {error && <div className="error-message">{error}</div>}
       <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="email">Email:</label>
