@@ -1,13 +1,9 @@
 import MongoStore from 'connect-mongo';
-import { RequestHandler } from 'express';
 import session from 'express-session';
+import { RequestHandlerCustom } from '../interfaces/sessionInterface';
 
 if (!process.env.SESSION_SECRET) {
   throw new Error('SESSION_SECRET environment variable is not set');
-}
-
-interface RequestHandlerCustom extends RequestHandler {
-  store: MongoStore;
 }
 
 export const sessionMiddleware = session({

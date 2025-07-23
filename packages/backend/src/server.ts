@@ -12,8 +12,8 @@ import { fileURLToPath } from 'url';
 import path from 'path';
 
 import dotenv from 'dotenv';
-dotenv.config({ path: ['.env.local', '.env'] });
-console.log(process.env.MONGO_URI);
+const ENVIRONMENT = process.env.NODE_ENV || 'local';
+dotenv.config({ override: true, path: `.env.${ENVIRONMENT}` });
 
 connectDB();
 
