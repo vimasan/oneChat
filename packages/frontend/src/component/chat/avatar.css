@@ -1,0 +1,7 @@
+.rounded-full {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border: 2px solid #2196F3;
+}

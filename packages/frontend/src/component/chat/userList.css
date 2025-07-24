@@ -1,0 +1,73 @@
+.user-list-container {
+  width: 300px;
+  background: #f5f5f5;
+  border-right: 1px solid #ddd;
+  padding: 1rem;
+  height: auto;
+  overflow-y: auto;
+}
+
+.user-list-title {
+  color: #333;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+
+.user-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.user-item:hover {
+  background-color: #e0e0e0;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-alias {
+  color: #444;
+  font-weight: 500;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.online-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #4caf50;
+  box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+}
+
+/* Estilos responsive */
+@media (max-width: 768px) {
+  .user-list-container {
+    width: 180px;
+    padding: 0.5rem;
+  }
+
+  .user-alias {
+    max-width: 100px;
+  }
+}
