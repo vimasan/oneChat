@@ -8,8 +8,7 @@ import './chatPage.css';
 
 export const ChatPage = () => {
   const { user } = useContext(AuthContext);
-  console.log('user:', user);
-  console.log('user.avatar:', user?.avatar);
+  console.log(user);
 
   return (
     <>

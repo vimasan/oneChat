@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { UserRepository } from '../repository/userRepository';
 import { SessionWithUser } from '../interfaces/sessionInterface';
 import { RegisterBody } from '../interfaces/authInterface';
+import { SESSION_SECRET } from '../config/config';
 
 export const register = async (req: Request, res: Response) => {
   try {
@@ -37,7 +38,7 @@ export const login = async (req: Request, res: Response) => {
 
     const user = await UserRepository.login(email, password);
 
-    const jwtSecretKey = process.env.SESSION_SECRET || 'default_secret_key';
+    const jwtSecretKey = SESSION_SECRET || 'default_secret_key';
     const token = jwt.sign(user.toJSON(), jwtSecretKey, { expiresIn: '7d' });
 
     if (!token) {

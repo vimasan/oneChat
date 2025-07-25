@@ -10,10 +10,7 @@ import { sessionMiddleware } from './middlewares/sessionMiddleware';
 import rateLimit from 'express-rate-limit';
 import { fileURLToPath } from 'url';
 import path from 'path';
-
-import dotenv from 'dotenv';
-const ENVIRONMENT = process.env.NODE_ENV || 'local';
-dotenv.config({ override: true, path: `.env.${ENVIRONMENT}` });
+import { BACKEND_URL, FRONTEND_URL, PORT } from './config/config';
 
 connectDB();
 
@@ -25,7 +22,7 @@ app.use(helmet({
     directives: {
       ...helmet.contentSecurityPolicy.getDefaultDirectives(),
       // eslint-disable-next-line quotes
-      "img-src": ["'self'", "data:", "blob:", "http://localhost:3000"]
+      "img-src": ["'self'", "data:", "blob:", BACKEND_URL],
     }
   },
   crossOriginResourcePolicy: { policy: 'cross-origin' }
@@ -33,7 +30,7 @@ app.use(helmet({
 
 app.use(cookieParser());
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: FRONTEND_URL,
   credentials: true,
   exposedHeaders: ['set-cookie']
 }));
@@ -69,7 +66,7 @@ app.use((err: Error, _req: express.Request, res: express.Response, _next: expres
   res.status(500).json({ success: false, message: 'Error interno en el servidor!' });
 });
 
-const port = process.env.PORT || 3000;
+const port = PORT || 3000;
 app.listen(port, () => {
-  console.log(`🚀 App is listening on http://localhost:${port}`);
+  console.log(`🚀 App is listening on ${BACKEND_URL}`);
 });

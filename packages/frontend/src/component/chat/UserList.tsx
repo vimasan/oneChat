@@ -4,7 +4,7 @@ import './userList.css';
 export const UserList = () => {
   return (
     <div className="user-list-container">
-      <h3 className="user-list-title">Usuarios Conectados (1)</h3>
+      <h3 className="user-list-title">Connected users (1)</h3>
       <ul className="user-list">
         <li
           className="user-item"

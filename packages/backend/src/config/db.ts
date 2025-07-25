@@ -1,18 +1,15 @@
-import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import { MONGO_URI } from './config';
 
-dotenv.config();
+const CONNECT_MONGO_URI = MONGO_URI ?? '' as string;
 
-const MONGO_URI = process.env.MONGO_URI ?? '' as string;
-console.log(MONGO_URI);
-
-if (!MONGO_URI) {
+if (!CONNECT_MONGO_URI) {
   throw new Error('MONGO_URI is not defined in .env file');
 }
 
 export const connectDB = async () : Promise<void> => {
   try {
-    const conn = await mongoose.connect(MONGO_URI, { serverSelectionTimeoutMS: 5000 });
+    const conn = await mongoose.connect(CONNECT_MONGO_URI, { serverSelectionTimeoutMS: 5000 });
 
     console.log(`MongoDB connected: ${conn.connection.host}`);
 

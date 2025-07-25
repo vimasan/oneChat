@@ -1,6 +1,7 @@
 import axios from 'axios';
+import { API_URL } from '../config/config';
 
-axios.defaults.baseURL = import.meta.env.VITE_API_URL;
+axios.defaults.baseURL = API_URL;
 axios.defaults.withCredentials = true;
 
 export const register = async (data: FormData) => {

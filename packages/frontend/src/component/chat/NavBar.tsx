@@ -1,13 +1,15 @@
 import { useContext } from 'react';
 import { AuthContext } from '../../context/auth/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { URL } from '../../config/config';
 import './NavBar.css';
+
 
 export const NavBar = () => {
   const { logout, user } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const image = `http://localhost:3000/${user?.avatar}`;
+  const image = `${URL}/${user?.avatar}`;
 
   const handleLogout = async () => {
     if(window.confirm('Are you sure you want to logout?')) {

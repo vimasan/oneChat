@@ -1,3 +1,4 @@
+import { IMAGE_DEFAULT } from '../../config/config';
 import './avatar.css';
 
 interface AvatarProps {
@@ -15,7 +16,7 @@ export const Avatar = ({ src, alt, size = 'medium' }: AvatarProps) => {
 
   return (
     <img
-      src={src || 'http://localhost:3000/uploads/avatar-default.png'}
+      src={src || IMAGE_DEFAULT}
       alt={alt}
       className={`rounded-full ${sizeClasses[size]}`}
     />
