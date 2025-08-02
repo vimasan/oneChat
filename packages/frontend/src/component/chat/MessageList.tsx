@@ -1,3 +1,4 @@
+import { Message } from '../../interfaces/chatInterface';
 import { Avatar } from './Avatar';
 import './messageList.css';
 
@@ -18,24 +19,25 @@ const formatDate = (dateInput: string | Date) => {
   return `${dia}/${mes}/${anio} ${hora}:${minutos}`;
 };
 
-export const MessageList = () => {
+export const MessageList = ({ messages, currentUser }: { messages: Message[], currentUser: string }) => {
   return (
     <div className="message-list-container">
-      <div
-        className="message-item">
-        <div className="message-header">
-          <Avatar src={''} alt={'User test'} size="small" />
-          <div className="message-info">
-            <span className="message-user">User Test</span>
-            <span className="message-time">
-              {formatDate(new Date())}
-            </span>
+      { messages.map((message: Message, index) => (
+        <div key={index} className={`message-item ${message.from.alias === currentUser ? 'sent-message' : ''}`} >
+          <div className="message-header">
+            <Avatar src={message.from.avatar} alt={message.from.alias} size="small" />
+            <div className="message-info">
+              <span className="message-user">{message.from.alias}</span>
+              <span className="message-time">
+                {formatDate(message.timestamp)}
+              </span>
+            </div>
+          </div>
+          <div className="message-content">
+            <p>{message.content}</p>
           </div>
         </div>
-        <div className="message-content">
-          <p>Hello, world!</p>
-        </div>
-      </div>
+      )) }
     </div>
   );
 };

@@ -1,12 +1,6 @@
+import { User } from '../interfaces/userInterfaces';
 import { UserModel } from '../models/userModel';
 import { Validator } from './validator';
-
-interface User {
-  alias: string;
-  email: string;
-  password: string;
-  avatar: string;
-}
 
 export class UserRepository {
   static async create(user: User) {
@@ -40,5 +34,24 @@ export class UserRepository {
     const user = await UserModel.findOne({ email });
     if (!user) throw new Error('User not found');
     return user;
+  }
+
+  static async updateLastConnection(userId: string) {
+    await UserModel.findByIdAndUpdate(userId, {
+      socketId: userId,
+      lastConnection: new Date()
+    });
+  }
+
+  static async findConnectedUsers() {
+    const users = await UserModel.find({ socketId: { $exists: true } }).select(
+      'alias avatar socketId lastConnection'
+    );
+
+    return users;
+  }
+
+  static async updateDisconnectUser(userId: string) {
+    await UserModel.findByIdAndUpdate(userId, { $unset: { socketId: 1 } });
   }
 }

@@ -3,9 +3,10 @@ import { AuthContext } from '../../context/auth/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { URL } from '../../config/config';
 import './NavBar.css';
+import { Socket } from 'socket.io-client';
 
 
-export const NavBar = () => {
+export const NavBar = ({ socket } : { socket: Socket | null } ) => {
   const { logout, user } = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -14,6 +15,7 @@ export const NavBar = () => {
   const handleLogout = async () => {
     if(window.confirm('Are you sure you want to logout?')) {
       try {
+        socket?.disconnect();
         logout();
         navigate('/login');
       } catch (error) {

@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import './chatInput.css';
+import { Socket } from 'socket.io-client';
 
-export const ChatInput = () => {
+export const ChatInput = ({ socket } : { socket: Socket | null }) => {
   const [message, setMessage] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if(message.trim()) {
+      socket?.emit('send-message', message);
+    }
     // sendMessage(message);
     setMessage(''); // Limpiar el campo de entrada
   };

@@ -1,72 +1,35 @@
-//import 'dotenv/config';
-import express from 'express';
-import authRouter from './routers/authRouter';
-import cookieParser from 'cookie-parser';
-import { connectDB } from './config/db';
-
-import helmet from 'helmet';
-import cors from 'cors';
+import http from 'http';
+import app from './app';
+import { BACKEND_URL, PORT } from './config/config';
+import { Server } from 'socket.io';
 import { sessionMiddleware } from './middlewares/sessionMiddleware';
-import rateLimit from 'express-rate-limit';
-import { fileURLToPath } from 'url';
-import path from 'path';
-import { BACKEND_URL, FRONTEND_URL, PORT } from './config/config';
+import cookieParser from 'cookie-parser';
+import { configureSocket } from './utils/socketUtils';
 
-connectDB();
+const httpServer = http.createServer(app);
 
-const app = express();
-app.disable('x-powered-by');
-app.use(express.json());
-app.use(helmet({
-  contentSecurityPolicy: {
-    directives: {
-      ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-      // eslint-disable-next-line quotes
-      "img-src": ["'self'", "data:", "blob:", BACKEND_URL],
-    }
+const io = new Server(httpServer, {
+  cors: {
+    origin: 'http://localhost:5173',
+    credentials: true
   },
-  crossOriginResourcePolicy: { policy: 'cross-origin' }
-}));
-
-app.use(cookieParser());
-app.use(cors({
-  origin: FRONTEND_URL,
-  credentials: true,
-  exposedHeaders: ['set-cookie']
-}));
-
-
-app.use(sessionMiddleware);
-
-const limit = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // Limit each IP to 100 requests per `window` (here, per 15 minutes)
-  standardHeaders: true, // Return rate limit info in the `RateLimit-*` headers
-  legacyHeaders: false, // Disable the `X-RateLimit-*` headers
+  connectionStateRecovery: {
+    maxDisconnectionDuration: 10000,
+    skipMiddlewares: false
+  }
 });
-app.use(limit);
 
-// Servir archivos estáticos desde la carpeta 'uploads'
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+io.engine.use((req, res, next) => {
+  req.originalUrl = req.url;
+  req.sessionStore = (sessionMiddleware as any).sessionStore;
+  req.cookie = cookieParser.JSONCookies(req.headers.cookie || '');
 
-const uploadsPath = path.join(__dirname, '../uploads');
-app.use('/uploads', express.static(uploadsPath, {
-  setHeaders: (res) => {
-    res.set('Cross-Origin-Resource-Policy', 'cross-origin');
-    res.set('Cache-Control', 'public, max-age=31536000');
-  } }
-));
-
-app.use('/api/auth', authRouter);
-
-// Manejo de errores
-app.use((err: Error, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-  console.error(err.stack);
-  res.status(500).json({ success: false, message: 'Error interno en el servidor!' });
+  sessionMiddleware(req, res, next);
 });
+
+configureSocket(io);
 
 const port = PORT || 3000;
-app.listen(port, () => {
-  console.log(`🚀 App is listening on ${BACKEND_URL}`);
+httpServer.listen(port, () => {
+  console.log(`Server running on port ${BACKEND_URL}`);
 });

@@ -2,12 +2,12 @@ import { Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { UserRepository } from '../repository/userRepository';
 import { SessionWithUser } from '../interfaces/sessionInterface';
-import { RegisterBody } from '../interfaces/authInterface';
 import { SESSION_SECRET } from '../config/config';
+import { RegisterUser } from '../interfaces/userInterfaces';
 
 export const register = async (req: Request, res: Response) => {
   try {
-    const { email, password, alias }: RegisterBody = req.body;
+    const { email, password, alias }: RegisterUser = req.body;
 
     if (!email || !password || !alias) {
       return res.status(400).json({ message: 'Email, password and alias are required' });

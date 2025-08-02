@@ -1,7 +1,8 @@
 import { ReactNode, useEffect, useState } from 'react';
-import { authData, User } from '../../interfaces/authInterface';
 import * as auth from '../../services/authService';
 import { AuthContext } from './AuthContext';
+import { authData } from '../../interfaces/authInterface';
+import { User } from '../../interfaces/userInterface';
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);

@@ -11,14 +11,14 @@ build/
 *.tmp
 *.swp
 
-# Ignore specific system files
+# Ignore specific files
 .DS_Store
 Thumbs.db
 **/uploads
+README_D.md
 
 # Ignore personal configuration files
 *.local
 **/package-lock.json
 **/.vscode/*
 **/!.vscode/extensions.json
-

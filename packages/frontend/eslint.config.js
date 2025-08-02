@@ -23,6 +23,7 @@ export default tseslint.config(
         'warn',
         { allowConstantExport: true },
       ],
+      'react-hooks/exhaustive-deps': 'off',
       'semi': ['error', 'always'],
       'quotes': [2, 'single'],
       'indent': [2, 2, { SwitchCase: 1 }],

@@ -1,10 +1,4 @@
-export interface User {
-  id: string;
-  avatar: string;
-  alias: string;
-  email: string;
-  lastConnection?: Date;
-}
+import { User } from './userInterface';
 
 export interface authData {
   user: User | null;
