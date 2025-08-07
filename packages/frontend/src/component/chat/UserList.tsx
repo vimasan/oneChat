@@ -1,6 +1,6 @@
 import { User } from '../../interfaces/userInterface';
 import { Avatar } from './Avatar';
-import './userList.css';
+import './css/userList.css';
 
 export const UserList = ({ users }:{ users: User[] }) => {
 

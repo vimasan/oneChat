@@ -7,7 +7,7 @@ import { MessageList } from './MessageList';
 import { Message } from '../../interfaces/chatInterface';
 import { User } from '../../interfaces/userInterface';
 import { useSocket } from '../../hooks/useSocket';
-import './chatPage.css';
+import './css/chatPage.css';
 
 export const ChatPage = () => {
   const [ messages, setMessages ] = useState<Message[]>([]);

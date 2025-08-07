@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
-import './common.css';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../../context/auth/AuthContext';
+import './css/common.css';
 
 const initForm = {
   email: '',

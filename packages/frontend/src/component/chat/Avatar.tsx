@@ -1,5 +1,5 @@
 import { IMAGE_DEFAULT, URL } from '../../config/config';
-import './avatar.css';
+import './css/avatar.css';
 
 interface AvatarProps {
   src: string;

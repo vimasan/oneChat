@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import './RegisterForm.css';
-import './common.css';
 import { useNavigate } from 'react-router-dom';
 import { register } from '../../services/authService';
+import './css/RegisterForm.css';
+import './css/common.css';
 
 export const RegisterForm = () => {
   const [formData, setFormData] = useState({

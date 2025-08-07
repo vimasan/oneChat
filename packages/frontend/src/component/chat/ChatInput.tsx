@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import './chatInput.css';
+import './css/chatInput.css';
 import { Socket } from 'socket.io-client';
 
 export const ChatInput = ({ socket } : { socket: Socket | null }) => {

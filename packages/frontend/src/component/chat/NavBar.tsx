@@ -2,9 +2,8 @@ import { useContext } from 'react';
 import { AuthContext } from '../../context/auth/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { URL } from '../../config/config';
-import './NavBar.css';
 import { Socket } from 'socket.io-client';
-
+import './css/NavBar.css';
 
 export const NavBar = ({ socket } : { socket: Socket | null } ) => {
   const { logout, user } = useContext(AuthContext);

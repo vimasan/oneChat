@@ -1,6 +1,6 @@
 import { Message } from '../../interfaces/chatInterface';
 import { Avatar } from './Avatar';
-import './messageList.css';
+import './css/messageList.css';
 
 const formatDate = (dateInput: string | Date) => {
   const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
