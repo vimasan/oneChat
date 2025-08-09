@@ -2,12 +2,13 @@ import { useContext } from 'react';
 import { AuthContext } from '../../context/auth/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { URL } from '../../config/config';
-import { Socket } from 'socket.io-client';
+import { useSocket } from '../../hooks/useSocket';
 import './css/NavBar.css';
 
-export const NavBar = ({ socket } : { socket: Socket | null } ) => {
+export const NavBar = () => {
   const { logout, user } = useContext(AuthContext);
   const navigate = useNavigate();
+  const { socket } = useSocket();
 
   const image = `${URL}/${user?.avatar}`;
 

@@ -31,22 +31,22 @@ export const ChatPage = () => {
     });
 
     return () => {
+      socket?.off('latest-messages');
       socket?.off('receive-message');
       socket?.off('online-users');
-      socket?.off('latest-messages');
     };
-  }, [socket]);
+  }, [socket, user]);
 
   return (
     <>
-      <NavBar socket={ socket }/>
+      <NavBar/>
       <div className='chat-container'>
         <UserList users={users} />
         <div className='chat-main'>
           <MessageList messages={messages} currentUser={user?.alias || '' }/>
         </div>
       </div>
-      <ChatInput socket={ socket }/>
+      <ChatInput/>
     </>
   );
 };
