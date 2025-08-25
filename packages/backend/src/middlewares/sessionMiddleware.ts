@@ -26,5 +26,3 @@ export const sessionMiddleware = session({
     path: '/',
   },
 }) as RequestHandlerCustom;
-
-export const sessionStore = sessionMiddleware.store;

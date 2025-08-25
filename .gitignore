@@ -22,3 +22,4 @@ README_D.md
 **/package-lock.json
 **/.vscode/*
 **/!.vscode/extensions.json
+**/packages/frontend/.github/
