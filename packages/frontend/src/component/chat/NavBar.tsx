@@ -8,14 +8,14 @@ import './css/NavBar.css';
 export const NavBar = () => {
   const { logout, user } = useContext(AuthContext);
   const navigate = useNavigate();
-  const { socket } = useSocket();
+  const { disconnect } = useSocket();
 
   const image = `${URL}/${user?.avatar}`;
 
   const handleLogout = async () => {
     if(window.confirm('Are you sure you want to logout?')) {
       try {
-        socket?.disconnect();
+        disconnect();
         logout();
         navigate('/login');
       } catch (error) {
